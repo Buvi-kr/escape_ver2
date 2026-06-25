@@ -1,0 +1,20 @@
+/* ═══════════════════════════════════════════════
+   MODULE: LINE PUZZLE (선 잇기)
+   line.js 인라인 스타일에서 추출
+═══════════════════════════════════════════════ */
+
+/* 컨테이너 — game.js에서 display:flex로 토글 */
+#line-area {
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+}
+
+#line-area canvas {
+  background: rgba(0, 0, 0, 0.5);
+  border-radius: 8px;
+  touch-action: none;
+  max-width: 350px;
+  width: 100%;
+}

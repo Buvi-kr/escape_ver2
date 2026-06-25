@@ -1,0 +1,76 @@
+/* ═══════════════════════════════════════════════
+   MODULE: MASH PUZZLE (운석 파괴)
+   mash.js 인라인 스타일에서 추출
+═══════════════════════════════════════════════ */
+.mash-container {
+  position: relative;
+  overflow: hidden;
+  border-radius: 12px;
+  border: 1px solid var(--gborder);
+  width: 100%;
+  height: clamp(280px, 55vh, 450px);
+}
+
+.mash-info-text {
+  position: absolute;
+  top: 10px;
+  font-size: 16px;
+  font-weight: bold;
+  text-align: center;
+  z-index: 10;
+  margin-top: 20px;
+  padding: 0 20px;
+  word-break: keep-all;
+}
+
+.mash-meteor {
+  width: clamp(120px, 30vw, 180px);
+  height: clamp(120px, 30vw, 180px);
+  border-radius: 50%;
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
+  transition: transform 0.1s, filter 0.2s, clip-path 0.3s;
+  position: absolute;
+  top: 35%;
+}
+
+.mash-star {
+  position: absolute;
+  width: 2px;
+  height: 2px;
+  background: #fff;
+  border-radius: 50%;
+}
+
+.mash-debris {
+  position: absolute;
+  background: radial-gradient(circle at 30% 30%, #ff8a00, #e52e00 60%, #4a0000);
+  border-radius: 50%;
+  box-shadow: 0 0 15px rgba(255, 50, 50, 0.6);
+  transition: transform 0.6s cubic-bezier(0.1, 0.8, 0.2, 1),
+              opacity 0.6s ease-out;
+}
+
+.mash-earth {
+  width: clamp(80px, 20vw, 120px);
+  height: clamp(80px, 20vw, 120px);
+  border-radius: 50%;
+  position: absolute;
+  top: 45%;
+  left: 50%;
+  transform: translateX(-50%) scale(0.8);
+  opacity: 0;
+  transition: all 1s ease-out;
+  z-index: 5;
+  pointer-events: none;
+}
+
+.mash-earth.visible {
+  opacity: 1;
+  transform: translateX(-50%) scale(1.2);
+}
+
+.mash-error-shake {
+  animation: shake 0.2s ease-in-out;
+}

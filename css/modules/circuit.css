@@ -1,0 +1,121 @@
+/* ═══════════════════════════════════════════════
+   MODULE: CIRCUIT PUZZLE
+═══════════════════════════════════════════════ */
+.circuit-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2px;
+  background: var(--gborder);
+  padding: 4px;
+  border-radius: 8px;
+  width: 100%;
+  max-width: 320px;
+  margin: 10px 0;
+}
+
+.circuit-cell {
+  aspect-ratio: 1;
+  background: rgba(0, 0, 0, 0.5);
+  border-radius: 4px;
+  position: relative;
+  cursor: pointer;
+  transition: transform 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.circuit-cell:active {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.pipe {
+  position: absolute;
+  background: #555;
+  box-shadow: inset 0 0 4px rgba(0,0,0,0.8);
+}
+
+.circuit-cell.straight .pipe {
+  width: 12px;
+  height: 100%;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.circuit-cell.corner .pipe {
+  width: 12px;
+  height: 50%;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.circuit-cell.corner::after {
+  content: '';
+  position: absolute;
+  width: 50%;
+  height: 12px;
+  top: 50%;
+  right: 0;
+  transform: translateY(-50%);
+  background: #555;
+  box-shadow: inset 0 0 4px rgba(0,0,0,0.8);
+}
+
+/* Connected state styling (real-time glow) */
+.circuit-cell.connected .pipe,
+.circuit-cell.corner.connected::after {
+  background: var(--accent); /* Orange/red for connected magma */
+  box-shadow: 0 0 8px var(--accent), inset 0 0 3px rgba(0,0,0,0.5);
+}
+
+/* Solved state styling (final flash) */
+.circuit-solved .circuit-cell.connected .pipe,
+.circuit-solved .circuit-cell.corner.connected::after,
+.circuit-io.connected {
+  background: var(--primary);
+  box-shadow: 0 0 15px var(--primary), inset 0 0 5px #fff;
+}
+
+.circuit-io {
+  width: 12px;
+  height: 24px;
+  background: #555;
+  box-shadow: inset 0 0 4px rgba(0,0,0,0.8);
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.circuit-start-pipe {
+  margin-bottom: -4px; /* overlap with grid */
+  border-radius: 6px 6px 0 0;
+  margin: 0 auto -4px auto; /* Center horizontally, overlap bottom */
+}
+
+.circuit-start-pipe::before {
+  content: 'CORE';
+  position: absolute;
+  top: -24px;
+  color: var(--accent);
+  font-size: 12px;
+  font-weight: bold;
+  letter-spacing: 1px;
+}
+
+.circuit-end-pipe {
+  border-radius: 0 0 6px 6px;
+  margin: -4px auto 0 auto; /* Center horizontally, overlap top */
+}
+
+.circuit-end-pipe::after {
+  content: 'SURFACE';
+  position: absolute;
+  bottom: -24px;
+  color: var(--primary);
+  font-size: 12px;
+  font-weight: bold;
+  letter-spacing: 1px;
+}

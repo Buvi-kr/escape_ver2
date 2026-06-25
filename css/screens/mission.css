@@ -1,0 +1,212 @@
+/* ═══════════════════════════════════════════════
+   SCREEN: MISSION (+ Legacy Story)
+═══════════════════════════════════════════════ */
+
+/* ── Story (legacy, 비활성이지만 보존) ── */
+#screen-story { cursor: pointer; }
+#screen-story .control-area { overflow-y: hidden; }
+
+.story-stage {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: .22em;
+  color: var(--gold);
+  text-transform: uppercase;
+  margin-bottom: 8px;
+  text-align: center;
+}
+
+.char-card {
+  background: rgba(6, 6, 22, 0.8);
+  backdrop-filter: var(--blur);
+  -webkit-backdrop-filter: var(--blur);
+  border: 1px solid var(--gborder);
+  border-radius: var(--r-lg);
+  padding: 18px 20px 22px;
+  position: relative;
+  margin-top: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.char-name {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--primary);
+  letter-spacing: .06em;
+  margin-bottom: 8px;
+}
+
+#story-text { font-size: 20px; line-height: 1.7; }
+
+.tap-cue {
+  display: block;
+  text-align: right;
+  margin-top: 16px;
+  padding-top: 4px;
+  font-size: 20px;
+  color: rgba(255, 255, 255, .35);
+  letter-spacing: .04em;
+  animation: blink 1.7s infinite;
+}
+
+/* ── Mission ── */
+.mission-hdr {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+
+.m-badge {
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: .1em;
+  background: var(--primary);
+  color: #000;
+  padding: 4px 10px;
+  border-radius: 6px;
+  white-space: nowrap;
+}
+
+.m-title {
+  font-size: 11px;
+  font-weight: 600;
+  color: rgba(255, 255, 255, .55);
+  letter-spacing: .04em;
+}
+
+
+.q-card {
+  background: rgba(6, 6, 22, 0.8);
+  backdrop-filter: var(--blur);
+  -webkit-backdrop-filter: var(--blur);
+  border: 1px solid var(--gborder);
+  border-radius: var(--r-md);
+  padding: 16px 18px;
+  margin-bottom: 6px;
+}
+
+#mission-q {
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.5;
+  white-space: pre-wrap;
+}
+
+/* Choices */
+#choice-area {
+  display: none;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.opt {
+  background: rgba(6, 6, 22, 0.65);
+  backdrop-filter: var(--blur);
+  -webkit-backdrop-filter: var(--blur);
+  border: 1px solid var(--gborder);
+  color: #fff;
+  padding: 14px 16px;
+  border-radius: var(--r-sm);
+  text-align: left;
+  font-size: 15px;
+  font-family: inherit;
+  cursor: pointer;
+  transition: background .2s, border-color .2s, transform .12s;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.opt:active { transform: scale(0.98); }
+
+.opt-n {
+  font-size: 11px;
+  font-weight: 800;
+  color: var(--primary);
+  min-width: 18px;
+}
+
+.opt.correct {
+  background: rgba(0, 230, 118, .18);
+  border-color: var(--success);
+  color: var(--success);
+}
+
+.opt.wrong {
+  background: rgba(255, 75, 43, .18);
+  border-color: var(--danger);
+  animation: shake-input .35s;
+}
+
+/* Text Input Area */
+#text-area {
+  display: none;
+  flex-direction: column;
+  margin-bottom: 8px;
+}
+
+/* Guide Text */
+.guide-text {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  padding: 10px 14px;
+  background: rgba(255, 215, 0, 0.06);
+  border: 1px solid rgba(255, 215, 0, 0.15);
+  border-radius: 10px;
+  font-size: 12px;
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.6);
+  margin-bottom: 10px;
+}
+
+.guide-text .guide-icon {
+  flex-shrink: 0;
+  font-size: 14px;
+  margin-top: 1px;
+}
+
+.mission-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: auto;
+}
+
+/* ── Short phones ── */
+@media (max-height: 700px) {
+  .opt { padding: 10px 14px; font-size: 14px; }
+  #choice-area { gap: 6px; }
+  .q-card { padding: 12px 14px; margin-bottom: 4px; }
+  #mission-q { font-size: 15px; }
+  .guide-text { padding: 8px 12px; font-size: 11px; margin-bottom: 6px; }
+  .mission-hdr { margin-bottom: 4px; }
+}
+
+/* ── Puzzle Mode Layout ── */
+.split-layout.puzzle-mode .monitor-area {
+  flex: 1;
+  aspect-ratio: auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+}
+
+.split-layout.puzzle-mode .monitor-box {
+  display: none !important;
+}
+
+.split-layout.puzzle-mode .control-area {
+  flex: none;
+  border-radius: 20px 20px 0 0;
+  margin-top: 0;
+  background: rgba(6, 6, 22, 0.95);
+  box-shadow: 0 -5px 20px rgba(0,0,0,0.8);
+}
+

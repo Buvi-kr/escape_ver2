@@ -1,0 +1,93 @@
+/* ═══════════════════════════════════════════════
+   ANIMATIONS — 모든 @keyframes 통합
+   (중복 shake 제거, shake-input 신규)
+═══════════════════════════════════════════════ */
+
+/* 범용 흔들림 (화면/UI 전체) */
+@keyframes shake {
+  0%   { transform: translate(0, 0) rotate(0deg); }
+  20%  { transform: translate(-8px, 4px) rotate(-1deg); }
+  40%  { transform: translate(8px, -4px) rotate(1deg); }
+  60%  { transform: translate(-8px, -4px) rotate(-1deg); }
+  80%  { transform: translate(8px, 4px) rotate(1deg); }
+  100% { transform: translate(0, 0) rotate(0deg); }
+}
+
+/* 입력 필드 전용 (rotation 없음) */
+@keyframes shake-input {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-7px); }
+  40% { transform: translateX(7px); }
+  60% { transform: translateX(-4px); }
+  80% { transform: translateX(4px); }
+}
+
+@keyframes blink {
+  0%, 100% { opacity: .3; }
+  50% { opacity: 1; }
+}
+
+@keyframes pulse-red {
+  0%, 100% { border-color: rgba(255, 0, 85, .2); }
+  50% { border-color: rgba(255, 0, 85, .55); }
+}
+
+@keyframes pop-in {
+  0%   { transform: scale(.82); opacity: 0; }
+  60%  { transform: scale(1.04); }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+@keyframes ripple {
+  to { transform: scale(5); opacity: 0; }
+}
+
+@keyframes glow-pulse {
+  0%, 100% { opacity: 0.6; }
+  50% { opacity: 1; }
+}
+
+@keyframes glitch {
+  0%   { clip-path: inset(10% 0 80% 0); transform: translate(-2px, 2px); filter: hue-rotate(90deg); }
+  20%  { clip-path: inset(80% 0 5% 0); transform: translate(2px, -2px); filter: hue-rotate(-90deg); }
+  40%  { clip-path: inset(40% 0 40% 0); transform: translate(-2px, 0); filter: hue-rotate(0deg); }
+  60%  { clip-path: inset(60% 0 10% 0); transform: translate(2px, 2px); filter: invert(1); }
+  80%  { clip-path: inset(20% 0 60% 0); transform: translate(-2px, -2px); filter: invert(0); }
+  100% { clip-path: inset(0 0 0 0); transform: translate(0); }
+}
+
+@keyframes scanline {
+  0%   { top: 0; opacity: 0; }
+  10%  { opacity: 1; }
+  90%  { opacity: 1; }
+  100% { top: 100%; opacity: 0; }
+}
+
+@keyframes radar-spin {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+@keyframes float {
+  0%   { transform: translateY(0px); }
+  50%  { transform: translateY(-10px); }
+  100% { transform: translateY(0px); }
+}
+
+@keyframes starMove {
+  0%   { transform: scale(1) translateZ(0); opacity: 0; }
+  50%  { opacity: 1; }
+  100% { transform: scale(5) translateZ(0); opacity: 0; }
+}
+
+@keyframes morseShake {
+  0%, 100% { transform: translateX(0); color: var(--primary); }
+  25%  { transform: translateX(-5px); color: var(--accent); }
+  50%  { transform: translateX(5px); color: var(--accent); }
+  75%  { transform: translateX(-5px); color: var(--accent); }
+}
+
+/* ── Utility Classes ── */
+.shake  { animation: shake 0.4s cubic-bezier(.36,.07,.19,.97) both; }
+.glitch { animation: glitch 0.3s linear infinite; }
+.pop    { animation: pop-in .3s var(--ease) forwards; }

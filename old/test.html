@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Module Test</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/circuit.css">
+  <style>
+    body {
+      background-color: var(--bg);
+      color: #fff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      margin: 0;
+      font-family: 'Outfit', 'Noto Sans KR', sans-serif;
+    }
+    .test-container {
+      width: 100%;
+      max-width: 400px;
+      padding: 20px;
+      background: rgba(255, 255, 255, 0.05);
+      border-radius: 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    h1 {
+      font-size: 20px;
+      margin-bottom: 20px;
+      color: var(--primary);
+      text-align: center;
+    }
+    #result-msg {
+      margin-top: 20px;
+      font-weight: bold;
+      color: var(--success);
+      font-size: 16px;
+      min-height: 24px;
+      text-align: center;
+    }
+    .tabs {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="tabs">
+    <button class="btn btn-primary" onclick="loadTest('circuit')">마그마 파이프</button>
+    <button class="btn btn-primary" onclick="loadTest('line')" style="filter: hue-rotate(90deg);">에너지 라인 연결</button>
+    <button class="btn btn-primary" onclick="loadTest('morse')" style="filter: hue-rotate(180deg);">모스 부호 해독</button>
+    <button class="btn btn-primary" onclick="loadTest('mash')" style="filter: hue-rotate(270deg);">오메가 코어 (연타)</button>
+  </div>
+
+  <div class="test-container">
+    <h1 id="test-title">모듈 테스트</h1>
+    <div id="circuit-area" style="display:none; flex-direction:column; align-items:center; width: 100%;"></div>
+    <div id="line-area" style="display:none; flex-direction:column; align-items:center; width: 100%;"></div>
+    <div id="morse-area" style="display:none; flex-direction:column; align-items:center; width: 100%;"></div>
+    <div id="mash-area" style="display:none; flex-direction:column; align-items:center; width: 100%;"></div>
+    
+    <div id="result-msg"></div>
+    <button class="btn btn-primary" onclick="resetCurrentPuzzle()" style="margin-top: 20px;">다시 하기</button>
+  </div>
+
+  <!-- Mock Sfx -->
+  <script>
+    const Sfx = {
+      tap: () => console.log('Sfx.tap() played'),
+      correct: () => console.log('Sfx.correct() played'),
+      wrong: () => console.log('Sfx.wrong() played'),
+      fanfare: () => console.log('Sfx.fanfare() played')
+    };
+  </script>
+
+  <!-- Load Modules -->
+  <script src="../js/modules/circuit.js"></script>
+  <script src="../js/modules/line.js"></script>
+  <script src="../js/modules/morse.js"></script>
+  <script src="../js/modules/mash.js"></script>
+
+  <script>
+    let currentModule = 'circuit';
+
+    function onPuzzleResolved(correct) {
+      if (correct) {
+        document.getElementById('result-msg').innerText = "✅ 성공! 다음 단계로 넘어갑니다.";
+        Sfx.correct();
+      }
+    }
+
+    function loadTest(moduleName) {
+      currentModule = moduleName;
+      resetCurrentPuzzle();
+    }
+
+    function resetCurrentPuzzle() {
+      document.getElementById('result-msg').innerText = "";
+      
+      // clear all
+      CircuitPuzzle.clear('circuit-area');
+      LinePuzzle.clear('line-area');
+      MorsePuzzle.clear('morse-area');
+      MashPuzzle.clear('mash-area');
+
+      if (currentModule === 'circuit') {
+        document.getElementById('test-title').innerText = "M05: 마그마 파이프 연결";
+        CircuitPuzzle.init('circuit-area', { type: 'circuit' }, onPuzzleResolved);
+      } else if (currentModule === 'line') {
+        document.getElementById('test-title').innerText = "M08: 에너지 라인 동기화";
+        LinePuzzle.init('line-area', { type: 'line' }, onPuzzleResolved);
+      } else if (currentModule === 'morse') {
+        document.getElementById('test-title').innerText = "M06: 모스 부호 해독 (MARS)";
+        MorsePuzzle.init('morse-area', { type: 'morse' }, onPuzzleResolved);
+      } else if (currentModule === 'mash') {
+        document.getElementById('test-title').innerText = "M09: 오메가 코어 한계 돌파 (연타)";
+        MashPuzzle.init('mash-area', { type: 'mash' }, onPuzzleResolved);
+      }
+    }
+
+    // Auto start on load
+    window.onload = () => loadTest('line');
+  </script>
+</body>
+</html>

@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>도기탐정: 태양풍 방어</title>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800&family=Noto+Sans+KR:wght@400;700&display=swap" rel="stylesheet">
+  <!-- CSS (모듈화 — 의존성 순서) -->
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/reset.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/screens/intro.css">
+  <link rel="stylesheet" href="css/screens/mission.css">
+  <link rel="stylesheet" href="css/screens/ending.css">
+  <link rel="stylesheet" href="css/screens/dialogue.css">
+  <link rel="stylesheet" href="css/modules/circuit.css">
+  <link rel="stylesheet" href="css/modules/line.css">
+  <link rel="stylesheet" href="css/modules/morse.css">
+  <link rel="stylesheet" href="css/modules/mash.css">
+  <script src="https://html2canvas.hertzen.com/dist/html2canvas.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+</head>
+<body>
+  <div id="app">
+    <canvas id="starfield"></canvas>
+    <div id="full-bg"></div>
+
+    <!-- HUD -->
+    <div id="hud">
+      <div class="hud-col">
+        <span class="hud-label">TIME</span>
+        <span class="hud-val" id="hud-timer">00:00</span>
+      </div>
+      <div id="hud-bar-wrap"><div id="hud-bar"></div></div>
+      <div class="hud-col">
+        <span class="hud-label">진행</span>
+        <span class="hud-val"><span id="hud-pct">0</span>%</span>
+      </div>
+    </div>
+
+    <!-- INTRO -->
+    <div id="screen-intro" class="screen">
+      <div class="intro-hero">
+        <div class="badge">포천 아트밸리 천문과학관</div>
+        <div class="logo-title">DOGGY</div>
+        <div class="logo-sub">SOLAR WIND DEFENSE</div>
+        <p class="intro-desc">강력한 태양풍이 지구를 향해 오고 있다<br>전시관을 탐험하며 14개의 임무를 완수하라</p>
+      </div>
+      <div class="glass">
+        <input class="field" id="nick" type="text" placeholder="도기 탐정의 코드명" maxlength="10" autocomplete="off">
+        <button class="btn btn-primary" id="btn-start">▶ 작전 개시</button>
+        <p style="text-align:center;font-size:11px;opacity:.38;margin-top:12px;line-height:1.6">
+          진행 자동 저장
+        </p>
+      </div>
+    </div>
+
+    <!-- DIALOGUE (Visual Novel Style) -->
+    <div id="screen-dialogue">
+      <div class="dlg-image-area" id="dlg-bg">
+        <div class="dlg-portrait speaker-left" id="dlg-port-left"></div>
+        <div class="dlg-portrait speaker-right" id="dlg-port-right"></div>
+      </div>
+      <div class="dlg-box">
+        <div class="dlg-header-row">
+          <div class="dlg-name-tag" id="dlg-name-tag">SYSTEM</div>
+          <div class="dlg-hud">
+            <div class="time" id="dlg-time">--:--</div>
+            <div class="dist" id="dlg-dist">-- km</div>
+          </div>
+        </div>
+        <div class="dlg-text-content" id="dlg-text-content"></div>
+        <div class="dlg-tap-cue">▶ 화면을 탭하여 계속</div>
+      </div>
+    </div>
+
+
+    <!-- MISSION -->
+    <div id="screen-mission" class="screen">
+      <div class="split-layout">
+        <div class="monitor-area" id="monitor-area">
+          <div id="mission-monitor" class="monitor-box"></div>
+          <div id="circuit-area" style="display:none; flex-direction:column; align-items:center; width:100%;"></div>
+          <div id="line-area" style="display:none; flex-direction:column; align-items:center; width:100%;"></div>
+          <div id="morse-area" style="display:none; flex-direction:column; width:100%;"></div>
+          <div id="mash-area" style="display:none; flex-direction:column; align-items:center; justify-content:center; width:100%;"></div>
+        </div>
+        <div class="control-area">
+          <div class="mission-hdr">
+            <span class="m-badge" id="m-badge">M01</span>
+            <span class="m-title" id="m-title"></span>
+          </div>
+
+          <div class="q-card"><div id="mission-q"></div></div>
+          <div class="guide-text" id="guide-text">
+            <span class="guide-icon">📍</span>
+            <span id="guide-msg"></span>
+          </div>
+          
+          <div id="choice-area"></div>
+          
+          <div id="text-area">
+            <input class="field" id="m-input" type="text" placeholder="정답을 입력하세요" autocomplete="off">
+          </div>
+          <div class="mission-actions">
+            <button class="btn btn-primary" id="btn-submit" style="display:none">데이터 송신 →</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ENDING -->
+    <div id="screen-ending" class="screen" style="padding: 24px; align-items: center; justify-content: center; overflow-y: auto;">
+      <div id="cert-area" class="cert-card-premium">
+        <div class="cert-header">
+          <img id="cert-logo-img" alt="Logo" class="cert-logo">
+          <h2 class="cert-title">지구 수호 인증서</h2>
+        </div>
+        <div class="cert-nick-wrap">
+          <div class="cert-nick" id="res-nick"></div>
+          <div class="cert-sub">지구를 구한 자랑스러운 탐정님!</div>
+        </div>
+        <div class="cert-stats-row">
+          <div class="c-stat-box"><div class="c-stat-lbl">소요 시간</div><div class="c-stat-val" id="res-time">--:--</div></div>
+        </div>
+        <div id="grade-msg" class="cert-msg"></div>
+        <img id="cert-mascot-img" alt="Mascot" class="end-mascot-cert">
+        <div class="cert-notice">
+          📸 <b>이미지 저장하기</b> 버튼을 눌러 지구 수호 인증서를 스마트폰에 간직하세요!
+        </div>
+        <div id="res-date" class="cert-date"></div>
+      </div>
+      <div style="width: 100%; max-width: 400px; padding: 20px 0 0; display: flex; flex-direction: column; gap: 10px;">
+        <button class="btn btn-primary" id="btn-save-image">📸 이미지 저장하기</button>
+      </div>
+    </div>
+
+
+    <!-- ARRIVAL CHECK OVERLAY -->
+    <div id="ov-arrival" class="overlay">
+      <div class="arrival-card">
+        <div class="arrival-icon">📍</div>
+        <div class="arrival-msg">다음 임무를 위해<br>아래 전시물 앞으로 이동해 주세요.</div>
+        <div class="arrival-loc" id="arrival-loc-text">해당 전시물</div>
+        <button class="btn btn-primary" id="btn-arrival-ok" style="margin-top:20px; width:100%;">도착 확인</button>
+      </div>
+    </div>
+
+  </div><!-- /#app -->
+
+  <!-- LANDSCAPE WARNING -->
+  <div id="landscape-warn" style="
+    display:none; position:fixed; inset:0; z-index:9999;
+    background:var(--bg); color:#fff;
+    flex-direction:column; align-items:center; justify-content:center;
+    gap:16px; text-align:center; padding:40px;
+    font-family:'Outfit','Noto Sans KR',sans-serif;
+  ">
+    <div style="font-size:48px;">📱</div>
+    <div style="font-size:20px; font-weight:800;">세로 모드로 전환해주세요</div>
+    <div style="font-size:13px; color:rgba(255,255,255,0.5);">이 게임은 세로 화면에 최적화되어 있습니다.</div>
+  </div>
+  <style>
+    @media (orientation: landscape) and (max-height: 500px) {
+      #landscape-warn { display: flex !important; }
+      #app { display: none !important; }
+    }
+  </style>
+
+  <!-- Scripts (모듈화 — 의존성 순서) -->
+  <script src="js/config.js"></script>
+  <script src="js/db.js"></script>
+  <script src="js/core/starfield.js"></script>
+  <script src="js/core/audio.js"></script>
+  <script src="js/core/image.js"></script>
+  <script src="js/core/ui.js"></script>
+  <script src="js/systems/save.js"></script>
+  <script src="js/systems/timer.js"></script>
+  <script src="js/systems/certificate.js"></script>
+  <script src="js/systems/dialogue.js"></script>
+  <script src="js/modules/circuit.js"></script>
+  <script src="js/modules/line.js"></script>
+  <script src="js/modules/morse.js"></script>
+  <script src="js/modules/mash.js"></script>
+  <script src="js/game.js"></script>
+</body>
+</html>
