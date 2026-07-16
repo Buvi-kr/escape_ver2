@@ -85,11 +85,15 @@ const Dialogue = (() => {
         pLeft.style.opacity = '0.4';
         pLeft.style.transform = 'scale(0.93) translateY(0)';
         pLeft.style.filter = 'brightness(0.5)';
+      } else {
+        pLeft.style.opacity = '0';
       }
       if (rightShown) {
         pRight.style.opacity = '0.4';
         pRight.style.transform = 'scale(0.93) translateY(0)';
         pRight.style.filter = 'brightness(0.5)';
+      } else {
+        pRight.style.opacity = '0';
       }
       return;
     }
@@ -101,6 +105,14 @@ const Dialogue = (() => {
     
     if (speaker === 'doggy') {
       if (currentLeftPortrait !== portraitId) {
+        if (!leftShown) {
+          pLeft.style.opacity = '0';
+          pLeft.style.transform = 'translateY(15px)';
+          setTimeout(() => {
+            pLeft.style.opacity = '0.95';
+            pLeft.style.transform = 'scale(1) translateY(0)';
+          }, 50);
+        }
         currentLeftPortrait = portraitId;
         ImageLoader.applyBg(pLeft, portraitId, linePrompt || '[이미지: 탐정 도기]', 0);
       }
@@ -114,13 +126,14 @@ const Dialogue = (() => {
         pRight.style.opacity = '0.4';
         pRight.style.transform = 'scale(0.93) translateY(0)';
         pRight.style.filter = 'brightness(0.5)';
+      } else {
+        pRight.style.opacity = '0';
       }
     } else {
       if (currentRightPortrait !== portraitId) {
-        // 캐릭터가 다른 인물로 변경되는 경우 등장 트랜지션 유도
         const prevSpeaker = currentRightPortrait ? (currentRightPortrait.includes('doggy') ? 'doggy' : (currentRightPortrait.includes('labby') ? 'labby' : 'catty')) : '';
         const curSpeaker = speaker === 'mayday' ? 'catty' : speaker;
-        if (prevSpeaker && prevSpeaker !== curSpeaker) {
+        if (!rightShown || (prevSpeaker && prevSpeaker !== curSpeaker)) {
           pRight.style.opacity = '0';
           pRight.style.transform = 'translateY(15px)';
           setTimeout(() => {
@@ -144,6 +157,8 @@ const Dialogue = (() => {
         pLeft.style.opacity = '0.4';
         pLeft.style.transform = 'scale(0.93) translateY(0)';
         pLeft.style.filter = 'brightness(0.5)';
+      } else {
+        pLeft.style.opacity = '0';
       }
     }
   }
@@ -284,18 +299,17 @@ const Dialogue = (() => {
       onCompleteCb = onComplete;
       isPlaying = true;
 
-      leftShown = true;
+      leftShown = false;
       rightShown = false;
-      currentLeftPortrait = 'doggy';
+      currentLeftPortrait = null;
       currentRightPortrait = null;
 
       const pLeft = document.getElementById('dlg-port-left');
       const pRight = document.getElementById('dlg-port-right');
       if (pLeft) {
-        pLeft.style.opacity = '0.95';
-        pLeft.style.transform = 'scale(1) translateY(0)';
-        pLeft.style.filter = 'brightness(1) drop-shadow(0 0 15px rgba(255, 215, 0, 0.4))';
-        ImageLoader.applyBg(pLeft, 'doggy', '[이미지: 탐정 도기]', 0);
+        pLeft.style.opacity = '0';
+        pLeft.style.transform = 'translateY(15px)';
+        pLeft.style.backgroundImage = 'none';
       }
       if (pRight) {
         pRight.style.opacity = '0';
