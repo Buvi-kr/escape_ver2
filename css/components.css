@@ -132,3 +132,67 @@
   max-width: 280px;
   word-break: keep-all;
 }
+
+/* ── SUCCESS OVERLAY ── */
+#success-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 230, 118, 0.08);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  z-index: 250;
+  opacity: 0;
+  transition: opacity 0.25s cubic-bezier(0.25, 0.8, 0.25, 1);
+  pointer-events: none;
+  border-radius: var(--r-lg);
+}
+
+#success-overlay.active {
+  display: flex;
+  opacity: 1;
+}
+
+.success-content {
+  text-align: center;
+  color: #fff;
+  transform: scale(0.85);
+  transition: transform 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  background: rgba(6, 6, 22, 0.9);
+  border: 1px solid rgba(0, 230, 118, 0.4);
+  padding: 30px 40px;
+  border-radius: var(--r-md);
+  box-shadow: 0 10px 40px rgba(0, 230, 118, 0.2), inset 0 0 15px rgba(0, 230, 118, 0.1);
+}
+
+#success-overlay.active .success-content {
+  transform: scale(1);
+}
+
+.success-icon {
+  font-size: 42px;
+  color: var(--success);
+  text-shadow: 0 0 20px rgba(0, 230, 118, 0.8);
+  margin-bottom: 8px;
+  line-height: 1;
+}
+
+.success-title {
+  font-family: 'Outfit', sans-serif;
+  font-size: 20px;
+  font-weight: 900;
+  letter-spacing: 2px;
+  color: #fff;
+  text-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+  margin-bottom: 2px;
+}
+
+.success-sub {
+  font-size: 12px;
+  color: var(--success);
+  text-shadow: 0 0 8px rgba(0, 230, 118, 0.4);
+  letter-spacing: 1px;
+  font-weight: 600;
+}

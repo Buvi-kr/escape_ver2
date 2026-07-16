@@ -151,7 +151,36 @@ const Game = (() => {
           if (btn) btn.classList.add('correct');
           if (choiceArea) choiceArea.dataset.locked = '1';
           Sfx.correct();
-          setTimeout(() => { S.step = 'solved'; SaveSystem.save(S); render(); }, 700);
+          
+          const isPuzzle = ['circuit', 'line', 'morse', 'mash'].includes(mission.type);
+          if (isPuzzle) {
+            const overlay = document.getElementById('success-overlay');
+            if (overlay) {
+              const texts = {
+                'circuit': { title: 'CIRCUIT CONNECTED', sub: '마그마 회로 연결 완료' },
+                'line': { title: 'CONSTELLATION RESTORED', sub: '별자리 복원 완료' },
+                'morse': { title: 'SIGNAL DECRYPTED', sub: '비밀 신호 해독 완료' },
+                'mash': { title: 'OMEGA SHIELD ACTIVE', sub: '오메가 코어 가동 완료' }
+              }[mission.type] || { title: 'DECISION SOLVED', sub: '데이터 동기화 완료' };
+
+              overlay.querySelector('.success-title').textContent = texts.title;
+              overlay.querySelector('.success-sub').textContent = texts.sub;
+
+              overlay.style.display = 'flex';
+              overlay.offsetWidth;
+              overlay.classList.add('active');
+              
+              setTimeout(() => {
+                overlay.classList.remove('active');
+                setTimeout(() => {
+                  overlay.style.display = 'none';
+                }, 250);
+              }, 1000);
+            }
+            setTimeout(() => { S.step = 'solved'; SaveSystem.save(S); render(); }, 1100);
+          } else {
+            setTimeout(() => { S.step = 'solved'; SaveSystem.save(S); render(); }, 700);
+          }
         } else {
           if (btn) {
             btn.classList.add('wrong');

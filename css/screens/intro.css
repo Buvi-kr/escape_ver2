@@ -17,6 +17,14 @@
   gap: 10px;
 }
 
+.intro-logo-img {
+  height: 48px;
+  max-width: 180px;
+  object-fit: contain;
+  margin-bottom: 8px;
+  filter: drop-shadow(0 0 10px rgba(0, 242, 254, 0.5)) brightness(1.2);
+}
+
 .badge {
   font-size: 10px;
   font-weight: 700;

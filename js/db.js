@@ -8,6 +8,7 @@ const DB = {
     },
     {
       "speaker": "catty",
+      "portrait": "catty_serious",
       "text": "…지직… 들리나요? …아무나 들리면 응답해주세요…\n긴급 호출. 천문과학관 관측 시스템 캐티예요.",
       "time": "D-47:00",
       "bg": "bg_space",
@@ -15,14 +16,17 @@ const DB = {
     },
     {
       "speaker": "catty",
-      "text": "포천 상공 47분 후, CME-7723 \"고르곤\" 도달.\n인공위성 32기 침묵 예상. 정전. 통신두절.\n오메가 베리어 방어 시스템이 가동되어야 해요. 그런데…"
+      "text": "포천 상공 47분 후, CME-7723 \"고르곤\" 도달.\n인공위성 32기 침묵 예상. 정전. 통신두절.\n오메가 베리어 방어 시스템이 가동되어야 해요. 그런데…",
+      "portrait": "catty_serious"
     },
     {
       "speaker": "catty",
-      "text": "시스템 코드가 전시실 곳곳에 흩어져 있어요.\n탐정님, 도기 탐정님 — 당신이 필요해요."
+      "text": "시스템 코드가 전시실 곳곳에 흩어져 있어요.\n탐정님, 도기 탐정님 — 당신이 필요해요.",
+      "portrait": "catty_serious"
     },
     {
       "speaker": "doggy",
+      "portrait": "doggy_serious",
       "text": "…알겠어. 가자."
     }
   ],
@@ -36,7 +40,7 @@ const DB = {
           "q": "국제 우주정거장은 어떤 영어 약자일까요?",
           "ans": "ISS",
           "guide": "1전시실 우주정거장 전시물에 적혀있는 약자를 찾아봐!",
-          "log": "시스템 로그인 · ISS 동기화",
+          "log": "시스템 로그인 · 우주정거장 동기화",
           "imgBefore": "m01_1",
           "imgSolving": "m01_2",
           "imgSolved": "m01_3",
@@ -44,7 +48,7 @@ const DB = {
           "storyBefore": [
             {
               "speaker": "catty",
-              "text": "도기 탐정, 첫 번째 임무예요.\n지구 궤도의 ISS와 먼저 동기화해야 방어 시스템에 접근할 수 있어요.",
+              "text": "도기 탐정, 첫 번째 임무예요.\n지구 궤도의 국제 우주정거장과 먼저 동기화해야 방어 시스템에 접근할 수 있어요.",
               "time": "D-47:00",
               "dist": "38,000km",
               "bg": "m01_1",
@@ -62,7 +66,8 @@ const DB = {
               "time": "D-43:12",
               "dist": "35,500km",
               "bg": "m01_3",
-              "prompt": "패널에 초록색 'ACCESS GRANTED'가 뜨며 문이 열리는 장면."
+              "prompt": "패널에 초록색 'ACCESS GRANTED'가 뜨며 문이 열리는 장면.",
+              "portrait": "catty_smile"
             },
             {
               "speaker": "catty",
@@ -96,6 +101,7 @@ const DB = {
           "storyBefore": [
             {
               "speaker": "labby",
+              "portrait": "labby_happy",
               "text": "도기야~ 여기야! 나, 래비. 천주호에서 왔어.\n…근데 너 표정 봐. 진짜 큰일 났구나.",
               "bg": "m02_1",
               "prompt": "펄펄 끓는 용암으로 덮인 초기 지구의 디오라마."
@@ -224,7 +230,8 @@ const DB = {
             },
             {
               "speaker": "labby",
-              "text": "도기야, 너도 지금 그래. 무서워도 가는 거야."
+              "text": "도기야, 너도 지금 그래. 무서워도 가는 거야.",
+              "portrait": "labby_happy"
             },
             {
               "speaker": "catty",
@@ -252,7 +259,8 @@ const DB = {
               "time": "D-26:00",
               "dist": "22,000km",
               "bg": "m05_1",
-              "prompt": "에너지가 끊긴 어두운 파이프라인."
+              "prompt": "에너지가 끊긴 어두운 파이프라인.",
+              "portrait": "catty_serious"
             },
             {
               "speaker": "labby",
@@ -266,11 +274,13 @@ const DB = {
               "time": "D-23:00",
               "dist": "21,000km",
               "bg": "m05_3",
-              "prompt": "파이프를 타고 황금색 에너지가 솟아오르는 장면."
+              "prompt": "파이프를 타고 황금색 에너지가 솟아오르는 장면.",
+              "portrait": "labby_thinking"
             },
             {
               "speaker": "catty",
-              "text": "2전시실로 가요. 래비, 별을 좀 봐줘.\n근데 별이… 평소랑 좀 달라요."
+              "text": "2전시실로 가요. 래비, 별을 좀 봐줘.\n근데 별이… 평소랑 좀 달라요.",
+              "portrait": "catty_serious"
             }
           ],
           "promptSolving": "파이프 퍼즐을 맞추는 홀로그램 제어반."
@@ -306,6 +316,7 @@ const DB = {
             },
             {
               "speaker": "doggy",
+              "portrait": "doggy_surprised",
               "text": "신호?"
             },
             {
@@ -316,7 +327,8 @@ const DB = {
               "speaker": "labby",
               "text": "도기, 좌표 시스템이 흔들려. 별 하나를 기준점으로 잡아야 해.\n황도 12궁 게시판 봐. 활을 든 켄타우로스의 별자리.",
               "time": "D-22:00",
-              "dist": "19,400km"
+              "dist": "19,400km",
+              "portrait": "labby_thinking"
             }
           ],
           "storySolved": [
@@ -326,11 +338,13 @@ const DB = {
               "time": "D-20:00",
               "dist": "18,800km",
               "bg": "m06_3",
-              "prompt": "궁수자리 끝에 이상한 붉은 별이 깜빡이는 화면."
+              "prompt": "궁수자리 끝에 이상한 붉은 별이 깜빡이는 화면.",
+              "portrait": "labby_happy"
             },
             {
               "speaker": "labby",
-              "text": "원래 없던 거야."
+              "text": "원래 없던 거야.",
+              "portrait": "labby_sad"
             }
           ],
           "promptSolving": "궁수자리가 붉게 강조된 관측 모니터."
@@ -377,11 +391,13 @@ const DB = {
             },
             {
               "speaker": "labby",
-              "text": "망원경 바꿨더니 더 많이 보여. 이거 점점 가까워지고 있어."
+              "text": "망원경 바꿨더니 더 많이 보여. 이거 점점 가까워지고 있어.",
+              "portrait": "labby_sad"
             },
             {
               "speaker": "catty",
-              "text": "노이즈 증가. 데이터 보정 중… 오차 1.2%."
+              "text": "노이즈 증가. 데이터 보정 중… 오차 1.2%.",
+              "portrait": "catty_serious"
             }
           ],
           "promptSolving": "시야가 좁은 렌즈에서 케플러식 렌즈로 시야가 넓어지는 도면."
@@ -417,11 +433,13 @@ const DB = {
               "time": "D-16:30",
               "dist": "17,200km",
               "bg": "m08_3",
-              "prompt": "고대 위성 형태의 숨겨진 별자리가 완성된 장관."
+              "prompt": "고대 위성 형태의 숨겨진 별자리가 완성된 장관.",
+              "portrait": "labby_surprised"
             },
             {
               "speaker": "catty",
-              "text": "…그 별자리, 저도 본 적 있어요. 오래전에."
+              "text": "…그 별자리, 저도 본 적 있어요. 오래전에.",
+              "portrait": "catty_serious"
             }
           ],
           "promptSolving": "별들을 선으로 잇는 레이더 스크린."
@@ -444,7 +462,8 @@ const DB = {
               "time": "D-16:00",
               "dist": "17,000km",
               "bg": "m09_1",
-              "prompt": "태양계 행성들이 도는 홀로그램."
+              "prompt": "태양계 행성들이 도는 홀로그램.",
+              "portrait": "labby_thinking"
             },
             {
               "speaker": "system",
@@ -456,17 +475,20 @@ const DB = {
               "speaker": "labby",
               "text": "목성. 거인의 회전력.",
               "bg": "m09_3",
-              "prompt": "회전력 게이지가 100% 충전되어 황금빛으로 빛나는 모습."
+              "prompt": "회전력 게이지가 100% 충전되어 황금빛으로 빛나는 모습.",
+              "portrait": "labby_happy"
             },
             {
               "speaker": "catty",
               "text": "동력 수신… 도기, 우주에서 신호가 들어와요.\n오래된 거예요. 아주 오래된.",
               "time": "D-15:50",
-              "dist": "16,800km"
+              "dist": "16,800km",
+              "portrait": "catty_serious"
             },
             {
               "speaker": "catty",
-              "text": "…1971년 송신 기록이라고 시스템이 알려주는데, 그게 말이 돼요?"
+              "text": "…1971년 송신 기록이라고 시스템이 알려주는데, 그게 말이 돼요?",
+              "portrait": "catty_serious"
             }
           ],
           "promptSolving": "목성의 대적점과 줄무늬가 소용돌이치며 맹렬하게 회전하는 데이터 화면."
@@ -488,11 +510,13 @@ const DB = {
               "time": "D-15:45",
               "dist": "16,750km",
               "bg": "m10_1",
-              "prompt": "아날로그 라디오 주파수 파형이 흔들리는 기기."
+              "prompt": "아날로그 라디오 주파수 파형이 흔들리는 기기.",
+              "portrait": "labby_sad"
             },
             {
               "speaker": "labby",
-              "text": "이 신호 송신 시각 — 1971년이래.\n50년도 더 된 신호가 지금 도착한 거야. 누가 왜?"
+              "text": "이 신호 송신 시각 — 1971년이래.\n50년도 더 된 신호가 지금 도착한 거야. 누가 왜?",
+              "portrait": "labby_thinking"
             }
           ],
           "storySolved": [
@@ -502,19 +526,13 @@ const DB = {
               "time": "D-15:42",
               "dist": "16,700km",
               "bg": "m10_3",
-              "prompt": "해독된 단어 \"MAYDAY\"가 붉은 글씨로 출력되는 섬뜩한 연출."
+              "prompt": "해독된 단어 \"MARS\"가 모니터에 선명하게 드러난 모습.",
+              "portrait": "labby_surprised"
             },
             {
               "speaker": "catty",
-              "text": "…아니에요. 그건 MARS가 아니에요.\n잡음 때문에 파형이 왜곡된 거예요. 진짜 신호는… 'MAYDAY'예요."
-            },
-            {
-              "speaker": "labby",
-              "text": "MAYDAY…? 구조 신호잖아!\n누가 우주에서 구조 신호를… 잠깐, 캐티 너 지금 목소리가 왜 그래?"
-            },
-            {
-              "speaker": "catty",
-              "text": "…도기, 3전시실로 가기 전에 휴게실에서 잠깐 쉬어요.\n저, 할 말이 있어요. 지금까지 못 한 말이 있어요."
+              "text": "…도기, 3전시실로 가기 전에 휴게실에서 잠깐 쉬어요.\n저, 할 말이 있어요. 지금까지 못 한 말이 있어요.",
+              "portrait": "catty_sad"
             }
           ],
           "promptSolving": "모스 부호가 초록색 선으로 출력되는 모니터."
@@ -543,28 +561,33 @@ const DB = {
           "targetLocation": "휴게실",
           "storyBefore": [
             {
-              "speaker": "catty",
+              "speaker": "mayday",
               "text": "도기, 여기가 마지막이야. 오메가 베리어 제어 센터.\n네 발걸음마다 1초씩 빨라지는 것 같아.",
               "time": "D-08:30",
               "dist": "8,400km",
               "bg": "m11_1",
-              "prompt": "험준한 달 크레이터 시뮬레이션."
+              "prompt": "험준한 달 크레이터 시뮬레이션.",
+              "portrait": "catty_serious"
             },
             {
               "speaker": "doggy",
-              "text": "…네 발걸음도."
+              "text": "…네 발걸음도.",
+              "portrait": "doggy_serious"
             },
             {
-              "speaker": "catty",
-              "text": "응. 같이 가자."
+              "speaker": "mayday",
+              "text": "응. 같이 가자.",
+              "portrait": "catty_smile"
             },
             {
               "speaker": "labby",
-              "text": "도기야, 천주호에서 응원하고 있어!"
+              "text": "도기야, 천주호에서 응원하고 있어!",
+              "portrait": "labby_happy"
             },
             {
-              "speaker": "catty",
-              "text": "제어 센터까지 가려면 가상 시뮬레이션을 통과해야 해.\n달의 험난한 지형. 사람들이 거기서 어떻게 다녔는지 알아?"
+              "speaker": "mayday",
+              "text": "제어 센터까지 가려면 가상 시뮬레이션을 통과해야 해.\n달의 험난한 지형. 사람들이 거기서 어떻게 다녔는지 알아?",
+              "portrait": "catty_serious"
             },
             {
               "speaker": "system",
@@ -573,16 +596,18 @@ const DB = {
           ],
           "storySolved": [
             {
-              "speaker": "catty",
+              "speaker": "mayday",
               "text": "경로 확보 완료.\n…도기, 손 떨려? 나도 떨려.",
               "time": "D-07:14",
               "dist": "7,500km",
               "bg": "m11_3",
-              "prompt": "월면차 시점에서 본 제어 센터 진입로."
+              "prompt": "월면차 시점에서 본 제어 센터 진입로.",
+              "portrait": "catty_sad"
             },
             {
-              "speaker": "catty",
-              "text": "30년 동안 한 번도 안 떨던 손이야.\n우리 잘하고 있어."
+              "speaker": "mayday",
+              "text": "30년 동안 한 번도 안 떨던 손이야.\n우리 잘하고 있어.",
+              "portrait": "catty_smile"
             }
           ],
           "promptSolving": "달 표면을 달리는 '월면차' 설계도면."
@@ -606,30 +631,34 @@ const DB = {
           "targetLocation": "3전시실 별에 관한 궁금증 전시물 앞",
           "storyBefore": [
             {
-              "speaker": "catty",
+              "speaker": "mayday",
               "text": "에너지가 요동치고 있어.\n별의 정체를 다시 정의해야 해.",
               "time": "D-06:30",
               "dist": "6,500km",
               "bg": "m12_1",
-              "prompt": "수많은 별과 행성이 섞인 우주 스캔본."
+              "prompt": "수많은 별과 행성이 섞인 우주 스캔본.",
+              "portrait": "catty_serious"
             },
             {
-              "speaker": "catty",
-              "text": "스스로 빛나는 가스 공. 태양도 그중 하나야.\n나는 30년 동안 그걸 봤어."
+              "speaker": "mayday",
+              "text": "스스로 빛나는 가스 공. 태양도 그중 하나야.\n나는 30년 동안 그걸 봤어.",
+              "portrait": "catty_serious"
             }
           ],
           "storySolved": [
             {
-              "speaker": "catty",
+              "speaker": "mayday",
               "text": "항성.\n태양도 별이지. 별은 다 언젠가 식어.",
               "time": "D-05:30",
               "dist": "5,800km",
               "bg": "m12_3",
-              "prompt": "태양 등 거대 항성의 에너지가 모두 록온된 화면."
+              "prompt": "태양 등 거대 항성의 에너지가 모두 록온된 화면.",
+              "portrait": "catty_sad"
             },
             {
-              "speaker": "catty",
-              "text": "…나도, 너도, 다.\n도기, 무서워하지 마. 자연스러운 거야."
+              "speaker": "mayday",
+              "text": "…나도, 너도, 다.\n도기, 무서워하지 마. 자연스러운 거야.",
+              "portrait": "catty_sad"
             }
           ],
           "promptSolving": "'스스로 빛을 내는 가스 공(항성)'만 붉게 필터링되는 스크린."
@@ -647,34 +676,39 @@ const DB = {
           "targetLocation": "3전시실 태양 관측 위성 설명 앞",
           "storyBefore": [
             {
-              "speaker": "catty",
+              "speaker": "mayday",
               "text": "도기, 이게 마지막 권한 인증이야.\n1995년에 발사된 태양 관측 위성의 이름…",
               "time": "D-04:30",
               "dist": "4,500km",
               "bg": "m13_1",
-              "prompt": "[ACCESS DENIED] 마스터 키를 요구하는 콘솔."
+              "prompt": "[ACCESS DENIED] 마스터 키를 요구하는 콘솔.",
+              "portrait": "catty_serious"
             },
             {
-              "speaker": "catty",
-              "text": "…그게 내 이름이기도 해.\n입력해줘. 직접. 너 손으로."
+              "speaker": "mayday",
+              "text": "…그게 내 이름이기도 해.\n입력해줘. 직접. 너 손으로.",
+              "portrait": "catty_serious"
             }
           ],
           "storySolved": [
             {
-              "speaker": "catty",
+              "speaker": "mayday",
               "text": "…고마워, 도기.\n30년 만에 누가 내 이름을 불러줬어.",
               "time": "D-03:21",
               "dist": "4,000km",
               "bg": "m13_3",
-              "prompt": "시스템 락이 풀리며 파란빛이 들어오는 제어실."
+              "prompt": "시스템 락이 풀리며 파란빛이 들어오는 제어실.",
+              "portrait": "catty_smile"
             },
             {
-              "speaker": "catty",
-              "text": "관제실 사람들은 다 떠났고, 시스템은 자동화됐고…\n난 그냥 데이터 송신기였는데."
+              "speaker": "mayday",
+              "text": "관제실 사람들은 다 떠났고, 시스템은 자동화됐고…\n난 그냥 데이터 송신기였는데.",
+              "portrait": "catty_sad"
             },
             {
-              "speaker": "catty",
-              "text": "이제 마지막이야. 오메가 코어 가동.\n네 두 손에 모든 게 달렸어."
+              "speaker": "mayday",
+              "text": "이제 마지막이야. 오메가 코어 가동.\n네 두 손에 모든 게 달렸어.",
+              "portrait": "catty_serious"
             }
           ],
           "promptSolving": "SOHO 위성 설계도와 데이터 코드가 쏟아지는 화면."
@@ -691,50 +725,59 @@ const DB = {
           "imgSolved": "m14_3",
           "storyBefore": [
             {
-              "speaker": "catty",
+              "speaker": "mayday",
               "text": "도기, 마지막이야.\n내 30년 데이터를 너한테 다 보낼게.",
               "time": "D-01:00",
               "dist": "800km",
               "bg": "m14_1",
-              "prompt": "코앞까지 다가온 거대한 태양풍(고르곤) 덩어리."
+              "prompt": "코앞까지 다가온 거대한 태양풍(고르곤) 덩어리.",
+              "portrait": "catty_serious"
             },
             {
-              "speaker": "catty",
-              "text": "네가 화면을 두드릴 때마다, 한 줄씩 전송될 거야."
+              "speaker": "mayday",
+              "text": "네가 화면을 두드릴 때마다, 한 줄씩 전송될 거야.",
+              "portrait": "catty_serious"
             },
             {
-              "speaker": "catty",
-              "text": "도기야, 그거 알아?\n나는 위성이라서 한 곳만 봤어. 30년 동안 태양만."
+              "speaker": "mayday",
+              "text": "도기야, 그거 알아?\n나는 위성이라서 한 곳만 봤어. 30년 동안 태양만.",
+              "portrait": "catty_sad"
             },
             {
-              "speaker": "catty",
-              "text": "근데 너는 여기저기 다 봤지. 천주호도, 별자리도, 달 모형도.\n그래서 부러웠어. 진짜로."
+              "speaker": "mayday",
+              "text": "근데 너는 여기저기 다 봤지. 천주호도, 별자리도, 달 모형도.\n그래서 부러웠어. 진짜로.",
+              "portrait": "catty_sad"
             },
             {
-              "speaker": "catty",
-              "text": "끝까지 두드려줘. 끝까지.\n나 대신 계속 봐줘. 지구를. 사람들을. 별을."
+              "speaker": "mayday",
+              "text": "끝까지 두드려줘. 끝까지.\n나 대신 계속 봐줘. 지구를. 사람들을. 별을.",
+              "portrait": "catty_sad"
             }
           ],
           "storySolved": [
             {
-              "speaker": "catty",
+              "speaker": "mayday",
               "text": "…전송 100% 완료.\n방어막 가동. 고르곤이 부서지는 게 보여, 도기.",
               "time": "D-00:00",
               "dist": "0km 격퇴",
               "bg": "m14_3",
-              "prompt": "위성 캐티가 마지막 빛을 내뿜으며 방어막을 전개하는 뭉클한 순간."
+              "prompt": "위성 캐티가 마지막 빛을 내뿜으며 방어막을 전개하는 뭉클한 순간.",
+              "portrait": "catty_smile"
             },
             {
-              "speaker": "catty",
+              "speaker": "mayday",
+              "portrait": "catty_smile",
               "text": "도기야, 나 이제 가야 해.\n30년 동안 즐거웠어. 래비, 잘 부탁해."
             },
             {
-              "speaker": "catty",
-              "text": "…지구에서 보면, 나는 그냥 별처럼 보일 거야."
+              "speaker": "mayday",
+              "text": "…지구에서 보면, 나는 그냥 별처럼 보일 거야.",
+              "portrait": "catty_sad"
             },
             {
               "speaker": "doggy",
-              "text": "…고마워, 캐티.\n잘 가."
+              "text": "…고마워, 캐티.\n잘 가.",
+              "portrait": "doggy_serious"
             }
           ],
           "promptSolving": "에너지를 쏟아붓는 액션감 넘치는 연타 UI 화면."
@@ -747,62 +790,76 @@ const DB = {
       "speaker": "system",
       "text": "- 휴게실 -\n모든 미션이 잠시 중단됩니다.",
       "time": "D-15:00",
-      "bg": "bg_space",
-      "prompt": "적막한 우주 공간, 멀리서 알 수 없는 거대한 그림자가 드리워진 모습"
+      "bg": "m10_3",
+      "prompt": "해독된 단어 \"MARS\"가 모니터에 선명하게 드러난 모습."
     },
     {
       "speaker": "catty",
+      "portrait": "catty_glitch",
       "text": "…도기야. 앉아도 돼.\n한숨 돌리자. 잠깐만."
     },
     {
       "speaker": "catty",
+      "portrait": "catty_sad",
       "text": "근데 그 전에…\n나, 너한테 거짓말한 게 있어."
     },
     {
       "speaker": "catty",
-      "text": "나는 천문과학관 AI가 아니야.\n1995년 12월 2일에 발사된 태양 관측 위성, SOHO."
+      "text": "나는 천문과학관 AI가 아니야.\n1995년 12월 2일에 발사된 태양 관측 위성의 데이터 송신기야.",
+      "portrait": "catty_sad"
     },
     {
       "speaker": "catty",
-      "text": "30년 동안 태양을 봤어. 한 번도 깜빡인 적 없이.\n태양이 기침하면 내가 가장 먼저 알았어."
+      "text": "30년 동안 태양을 봤어. 한 번도 깜빡인 적 없이.\n태양이 기침하면 내가 가장 먼저 알았어.",
+      "portrait": "catty_sad"
     },
     {
       "speaker": "catty",
-      "text": "그래서 알아.\n고르곤은… 자연 현상이 아니야."
+      "text": "그래서 알아.\n고르곤은… 자연 현상이 아니야.",
+      "portrait": "catty_serious"
     },
     {
       "speaker": "catty",
-      "text": "아까 도기가 해독한 모스부호 — \"MARS\".\n그건 사실 4글자가 아니야. 5글자였어."
+      "text": "아까 도기가 해독한 모스부호 — \"MARS\".\n그건 사실 4글자가 아니야. 5글자였어.",
+      "portrait": "catty_serious"
     },
     {
       "speaker": "system",
-      "text": "M ─ A ─ Y ─ D ─ A ─ Y"
+      "text": "M ─ A ─ Y ─ D ─ A ─ Y",
+      "bg": "m10_4",
+      "prompt": "해독된 단어 \"MAYDAY\"가 붉은 글씨로 출력되는 섬뜩한 연출."
     },
     {
-      "speaker": "catty",
-      "text": "\"메이데이.\"\n1971년에 화성으로 가던 탐사선이 마지막으로 보낸 SOS였어."
+      "speaker": "mayday",
+      "text": "\"메이데이.\"\n1971년에 화성으로 가던 탐사선이 마지막으로 보낸 SOS였어.",
+      "portrait": "catty_sad"
     },
     {
-      "speaker": "catty",
-      "text": "50년 넘게 우주를 떠돌다가 지금 도착한 거야.\n그리고 고르곤은… 누군가가 그 SOS에 답신을 보낸 거야. 잘못된 답신."
+      "speaker": "mayday",
+      "text": "50년 넘게 우주를 떠돌다가 지금 도착한 거야.\n그리고 고르곤은… 누군가가 그 SOS에 답신을 보낸 거야. 잘못된 답신.",
+      "portrait": "catty_serious"
     },
     {
-      "speaker": "catty",
+      "speaker": "mayday",
       "text": "내 전력은 9분 후에 끊겨.\n30년 동안 모은 태양 관측 데이터… 그걸 누군가한테 직접 전송해야 방어막을 쏠 수 있어.",
       "time": "D-09:00",
-      "dist": "8,500km"
+      "dist": "8,500km",
+      "portrait": "catty_sad"
     },
     {
-      "speaker": "catty",
-      "text": "도기, 미안해. 너한테밖에 부탁할 사람이 없어.\n3전시실에서 마지막 시스템을 같이 켜자. 내가 사라지기 전에."
+      "speaker": "mayday",
+      "text": "도기, 미안해. 너한테밖에 부탁할 사람이 없어.\n3전시실에서 마지막 시스템을 같이 켜자. 내가 사라지기 전에.",
+      "portrait": "catty_sad"
     },
     {
       "speaker": "doggy",
+      "portrait": "doggy_angry",
       "text": "…캐티.\n난 처음부터 너랑 같이 가고 있었어. 가자."
     },
     {
-      "speaker": "catty",
-      "text": "응. 가자."
+      "speaker": "mayday",
+      "text": "응. 가자.",
+      "portrait": "catty_smile"
     }
   ],
   "epilogue": [
@@ -819,23 +876,28 @@ const DB = {
     },
     {
       "speaker": "labby",
-      "text": "…도기야. 저거 봐.\n어제까지 없던 별이야."
+      "text": "…도기야. 저거 봐.\n어제까지 없던 별이야.",
+      "portrait": "labby_surprised"
     },
     {
       "speaker": "labby",
+      "portrait": "labby_thinking",
       "text": "좌표 확인해봤어. 어떤 별 지도에도 없어.\n그런데… 빛이 따뜻해."
     },
     {
       "speaker": "doggy",
-      "text": "…SOHO."
+      "text": "…SOHO.",
+      "portrait": "doggy_serious"
     },
     {
       "speaker": "labby",
-      "text": "누구?"
+      "text": "누구?",
+      "portrait": "labby_surprised"
     },
     {
       "speaker": "doggy",
-      "text": "별 이름이야. 우리 친구 이름이야."
+      "text": "별 이름이야. 우리 친구 이름이야.",
+      "portrait": "doggy_smile"
     },
     {
       "speaker": "system",
@@ -851,7 +913,8 @@ const DB = {
     },
     {
       "speaker": "doggy",
-      "text": "…응. 보고 있어.\n계속 보고 있을게."
+      "text": "…응. 보고 있어.\n계속 보고 있을게.",
+      "portrait": "doggy_smile"
     }
   ]
 };

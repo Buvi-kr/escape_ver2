@@ -28,11 +28,12 @@ const ImageLoader = (() => {
     if (!el) return;
     const si = stageIndex || 0;
     const sc = CONFIG.STAGE_COLORS[si] || CONFIG.STAGE_COLORS[0];
+    const isPortrait = el.classList.contains('dlg-portrait');
 
     // 우선 기본 폴백(그라데이션 등)으로 세팅
     el.style.backgroundImage = sc.fallback || 'linear-gradient(135deg,#111,#222)';
-    el.style.backgroundSize = 'cover';
-    el.style.backgroundPosition = 'center';
+    el.style.backgroundSize = isPortrait ? 'contain' : 'cover';
+    el.style.backgroundPosition = isPortrait ? 'bottom center' : 'center';
 
     tryLoad(baseName,
       (url) => {

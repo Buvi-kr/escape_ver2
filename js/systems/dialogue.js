@@ -14,43 +14,137 @@ const Dialogue = (() => {
   let isTyping = false;
   let onArrivalCb = null; // FIX: this.onArrivalCb → 클로저 변수
 
+  let lastTime = 'D-47:00';
+  let lastDist = '38,000km';
+
+  let leftShown = false;
+  let rightShown = false;
+  let currentLeftPortrait = null;
+  let currentRightPortrait = null;
+
+  function formatDTime(dTimeStr) {
+    if (!dTimeStr) return '';
+    const match = dTimeStr.match(/D-(\d+)(?::(\d+))?/);
+    if (match) {
+      const minutes = parseInt(match[1], 10);
+      const seconds = match[2] ? parseInt(match[2], 10) : 0;
+      if (minutes === 0 && seconds === 0) return "태양풍 도달!";
+      if (seconds > 0) return `도착까지 ${minutes}분 ${seconds}초`;
+      return `도착까지 ${minutes}분`;
+    }
+    return dTimeStr;
+  }
+
+  function formatDist(distStr) {
+    if (!distStr) return '';
+    if (distStr.includes('격퇴')) return '격퇴 완료';
+    return '남은 거리 ' + distStr;
+  }
+
+  function updateDialogueHUD() {
+    const timeEl = document.getElementById('dlg-time');
+    const distEl = document.getElementById('dlg-dist');
+    if (timeEl) timeEl.textContent = formatDTime(lastTime);
+    if (distEl) distEl.textContent = formatDist(lastDist);
+  }
+
   const names = {
     'doggy': '도기 탐정',
     'labby': '래비',
     'catty': '캐티',
+    'mayday': '메이데이',
     'system': 'SYSTEM'
   };
 
   // 포트레이트 업데이트 (에셋 존재 시 활성화)
   function updatePortrait(speaker) {
-    const pLeft = document.getElementById('dlg-port-left');
-    const pRight = document.getElementById('dlg-port-right');
+    let pLeft = document.getElementById('dlg-port-left');
+    let pRight = document.getElementById('dlg-port-right');
+
+    if (!pLeft || !pRight) {
+      const bgEl = document.getElementById('dlg-bg');
+      if (bgEl) {
+        if (!pLeft) {
+          pLeft = document.createElement('div');
+          pLeft.id = 'dlg-port-left';
+          pLeft.className = 'dlg-portrait speaker-left';
+          bgEl.appendChild(pLeft);
+        }
+        if (!pRight) {
+          pRight = document.createElement('div');
+          pRight.id = 'dlg-port-right';
+          pRight.className = 'dlg-portrait speaker-right';
+          bgEl.appendChild(pRight);
+        }
+      }
+    }
     if (!pLeft || !pRight) return;
 
-    pLeft.style.opacity = '0';
-    pRight.style.opacity = '0';
+    if (speaker === 'system' || speaker === 'none') {
+      if (leftShown) {
+        pLeft.style.opacity = '0.4';
+        pLeft.style.transform = 'scale(0.93) translateY(0)';
+        pLeft.style.filter = 'brightness(0.5)';
+      }
+      if (rightShown) {
+        pRight.style.opacity = '0.4';
+        pRight.style.transform = 'scale(0.93) translateY(0)';
+        pRight.style.filter = 'brightness(0.5)';
+      }
+      return;
+    }
 
-    if (speaker === 'system' || speaker === 'none') return;
-    
-    // DB의 현재 라인에 포트레이트 프롬프트가 있으면 사용, 없으면 기본값
-    const linePrompt = lines[currentIndex] && lines[currentIndex].prompt ? lines[currentIndex].prompt : '';
+    // DB의 현재 라인에 포트레이트(표정) 값이 있으면 사용, 없으면 기본 화자 이름
+    const line = lines[currentIndex];
+    const portraitId = (line && line.portrait) ? line.portrait : (speaker === 'mayday' ? 'catty_glitch' : speaker);
+    const linePrompt = (line && line.prompt) ? line.prompt : '';
     
     if (speaker === 'doggy') {
-      pLeft.style.opacity = '1';
-      ImageLoader.applyBg(pLeft, 'doggy', linePrompt || '[이미지: 탐정 도기]', 0);
-    } else {
-      pRight.style.opacity = '1';
-      let imgBase = 'catty';
-      let pmt = linePrompt || '[이미지: 로봇 캐티]';
-      
-      if(speaker === 'labby') {
-        imgBase = 'labby';
-        pmt = linePrompt || '[이미지: 연구원 래비]';
-      } else if(speaker === 'pouree') {
-        imgBase = 'pouree';
-        pmt = linePrompt || '[이미지: 푸리]';
+      if (currentLeftPortrait !== portraitId) {
+        currentLeftPortrait = portraitId;
+        ImageLoader.applyBg(pLeft, portraitId, linePrompt || '[이미지: 탐정 도기]', 0);
       }
-      ImageLoader.applyBg(pRight, imgBase, pmt, 0);
+      
+      pLeft.style.opacity = '0.95';
+      pLeft.style.transform = 'scale(1) translateY(0)';
+      pLeft.style.filter = 'brightness(1) drop-shadow(0 0 15px rgba(255, 215, 0, 0.4))';
+      leftShown = true;
+
+      if (rightShown) {
+        pRight.style.opacity = '0.4';
+        pRight.style.transform = 'scale(0.93) translateY(0)';
+        pRight.style.filter = 'brightness(0.5)';
+      }
+    } else {
+      if (currentRightPortrait !== portraitId) {
+        // 캐릭터가 다른 인물로 변경되는 경우 등장 트랜지션 유도
+        const prevSpeaker = currentRightPortrait ? (currentRightPortrait.includes('doggy') ? 'doggy' : (currentRightPortrait.includes('labby') ? 'labby' : 'catty')) : '';
+        const curSpeaker = speaker === 'mayday' ? 'catty' : speaker;
+        if (prevSpeaker && prevSpeaker !== curSpeaker) {
+          pRight.style.opacity = '0';
+          pRight.style.transform = 'translateY(15px)';
+          setTimeout(() => {
+            pRight.style.opacity = '0.95';
+            pRight.style.transform = 'scale(1) translateY(0)';
+          }, 50);
+        }
+        currentRightPortrait = portraitId;
+        let pmt = linePrompt || `[이미지: ${speaker}]`;
+        if (speaker === 'labby') pmt = linePrompt || '[이미지: 연구원 래비]';
+        else if (speaker === 'mayday') pmt = linePrompt || '[이미지: 메이데이]';
+        ImageLoader.applyBg(pRight, portraitId, pmt, 0);
+      }
+
+      pRight.style.opacity = '0.95';
+      pRight.style.transform = 'scale(1) translateY(0)';
+      pRight.style.filter = 'brightness(1) drop-shadow(0 0 15px rgba(0, 242, 254, 0.4))';
+      rightShown = true;
+
+      if (leftShown) {
+        pLeft.style.opacity = '0.4';
+        pLeft.style.transform = 'scale(0.93) translateY(0)';
+        pLeft.style.filter = 'brightness(0.5)';
+      }
     }
   }
 
@@ -89,13 +183,12 @@ const Dialogue = (() => {
 
     // HUD 갱신
     if (line.time) {
-      const el = document.getElementById('dlg-time');
-      if (el) el.textContent = line.time;
+      lastTime = line.time;
     }
     if (line.dist) {
-      const el = document.getElementById('dlg-dist');
-      if (el) el.textContent = line.dist;
+      lastDist = line.dist;
     }
+    updateDialogueHUD();
 
     // 텍스트 출력
     let text = line.text;
@@ -191,16 +284,33 @@ const Dialogue = (() => {
       onCompleteCb = onComplete;
       isPlaying = true;
 
-      const timeEl = document.getElementById('dlg-time');
-      const distEl = document.getElementById('dlg-dist');
-      if (timeEl) timeEl.textContent = '--:--';
-      if (distEl) distEl.textContent = '-- km';
+      leftShown = true;
+      rightShown = false;
+      currentLeftPortrait = 'doggy';
+      currentRightPortrait = null;
+
+      const pLeft = document.getElementById('dlg-port-left');
+      const pRight = document.getElementById('dlg-port-right');
+      if (pLeft) {
+        pLeft.style.opacity = '0.95';
+        pLeft.style.transform = 'scale(1) translateY(0)';
+        pLeft.style.filter = 'brightness(1) drop-shadow(0 0 15px rgba(255, 215, 0, 0.4))';
+        ImageLoader.applyBg(pLeft, 'doggy', '[이미지: 탐정 도기]', 0);
+      }
+      if (pRight) {
+        pRight.style.opacity = '0';
+        pRight.style.transform = 'translateY(15px)';
+        pRight.style.backgroundImage = 'none';
+      }
+
+      updateDialogueHUD();
 
       // 배경 초기화 (첫 줄의 bg가 설정할 때까지 어둡게)
       const bgEl = document.getElementById('dlg-bg');
       if (bgEl) {
         bgEl.style.backgroundImage = 'none';
-        bgEl.innerHTML = '';
+        const fallbacks = bgEl.querySelectorAll('.prompt-fallback');
+        fallbacks.forEach(f => f.remove());
       }
 
       const screen = document.getElementById('screen-dialogue');
